@@ -517,7 +517,6 @@ The setting is available with .NET SDK 9 and later. Projects generated with .NET
 - The application still requires a compatible .NET Runtime unless it is published as self-contained.
 
 <br>
-<br>
 
 #### Centralized Artifacts Output
 

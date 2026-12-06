@@ -159,8 +159,6 @@ Download the .NET SDK:
 | `--github-owner`     |  Sets the GitHub owner used in generated README links and badges.                 |
 | `--github-repo`      |  Sets the repository name used in generated README links and badges.              |
 
-<br>
-
 The default project type is classlib (lib).
 
 The default license is MIT.
@@ -171,9 +169,9 @@ The default preset is standard. The full preset enables optional components and 
 
 For all supported values, normalization rules, examples, and generated project details, see the full documentation.
 
-<br>
+---
 
-### Build and Runtime Configuration
+## Build and Runtime Configuration
 
 LanDX.Templates provides additional MSBuild configuration for generated projects:
 
@@ -238,8 +236,6 @@ The following 10 licenses are supported:
 | LGPL-2.1-only      | GNU Lesser General Public License v2.1 only |
 | AGPL-3.0-only      | GNU Affero General Public License v3.0 only |
 | MPL-2.0            | Mozilla Public License 2.0                  |
-
-<br>
 
 The selected license determines the license file or files generated in the project root:
 
