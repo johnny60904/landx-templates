@@ -36,7 +36,7 @@ Create a minimal project:
 
 Create a Console Application:
 
-`dotnet new landx-templates -n MyProject --sdk-version 10.0.100 --project-type console`
+`dotnet new landx-templates -n MyConsoleApp --sdk-version 10.0.100 --project-type console --cli-name my-console-app`
 
 Create a project with the full preset:
 
@@ -110,6 +110,8 @@ Download the .NET SDK:
 
 - Require an explicit .NET SDK version through `--sdk-version`.
 
+- Require a kebab-case name for executable and assembly through `--cli-name` parameter when generating Console Application projects.
+
 - Automatically normalize the target framework to ensure compatibility with the selected SDK version.
 
 - Generate SDK-compatible solution files (`.sln` for .NET SDK 8 and `.slnx` for .NET SDK 9 and later).
@@ -142,22 +144,23 @@ Download the .NET SDK:
 
 ## Common Options
 
-| Option               | Description                                                                       |
-|----------------------|---------------------------------------------------------------------------------- |
+| Option               | Description                                                                         |
+|----------------------|------------------------------------------------------------------------------------ |
 | `--sdk-version`      | **`Required.`** Specifies the .NET SDK version used by the generated `global.json`. |
-| `--project-type`     | Selects `classlib` (default), `lib`, or `console`.                                |
-| `--preset`           | Selects `standard` (default), `full`, or `simple`.                                |
-| `--test-runner`      | Selects `VSTest` (default) or `MTP`.                                              |
+| `--cli-name`         | **`Required for Console projects.`** Specifies the generated Console Application assembly and executable name. Must follow the kebab-case naming convention. |
+| `--project-type`     | Selects `classlib` (default), `lib`, or `console`.                                  |
+| `--preset`           | Selects `standard` (default), `full`, or `simple`.                                  |
+| `--test-runner`      | Selects `VSTest` (default) or `MTP`.                                                |
 | `--target-framework` | Selects the target framework: .NET 8, 9, 10 (default), or 11. The effective target framework is normalized according to SDK compatibility. |
-| `--benchmarks`       | Includes the benchmark project.                                                   |
-| `--docs`             | Includes architecture documentation.                                              |
-| `--github-actions`   | Includes GitHub Actions workflows.                                                |
-| `--build-config`     | Includes shared build configuration files.                                        |
-| `--license`          | Selects the project license. (default: MIT)                                       |
-| `--copyright-year`   | Sets the copyright year in the generated license file(s) and source headers.      |
-| `--copyright-owner`  | Sets the copyright owner in the generated license file(s) and source headers.     |
-| `--github-owner`     |  Sets the GitHub owner used in generated README links and badges.                 |
-| `--github-repo`      |  Sets the repository name used in generated README links and badges.              |
+| `--benchmarks`       | Includes the benchmark project.                                                     |
+| `--docs`             | Includes architecture documentation.                                                |
+| `--github-actions`   | Includes GitHub Actions workflows.                                                  |
+| `--build-config`     | Includes shared build configuration files.                                          |
+| `--license`          | Selects the project license. (default: MIT)                                         |
+| `--copyright-year`   | Sets the copyright year in the generated license file(s) and source headers.        |
+| `--copyright-owner`  | Sets the copyright owner in the generated license file(s) and source headers.       |
+| `--github-owner`     |  Sets the GitHub owner used in generated README links and badges.                   |
+| `--github-repo`      |  Sets the repository name used in generated README links and badges.                |
 
 The default project type is classlib (lib).
 
@@ -166,6 +169,10 @@ The default license is MIT.
 The default target framework is net10.0.
 
 The default preset is standard. The full preset enables optional components and automatic stable LTS target framework selection, subject to explicit parameter precedence.
+
+The `--cli-name` parameter is enabled and required only when `--project-type console` is selected. It is not applicable to Class Library projects.
+
+The template **does not** automatically validate the kebab-case format. Users are responsible for following this naming convention.
 
 For all supported values, normalization rules, examples, and generated project details, see the full documentation.
 

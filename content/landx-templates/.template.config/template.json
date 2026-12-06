@@ -48,6 +48,14 @@
         }
       ]
     },
+    "CliName": {
+      "type": "parameter",
+      "datatype": "text",
+      "description": "CLI executable name (kebab-case)",
+      "isEnabled": "(ProjectType == 'console')",
+      "isRequired": "(ProjectType == 'console')",
+      "replaces": "__CliName__"
+    },
     "Benchmarks": {
       "type": "parameter",
       "datatype": "bool",

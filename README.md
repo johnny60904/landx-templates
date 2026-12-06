@@ -28,6 +28,8 @@ It provides a consistent project structure, configurable target frameworks, and 
 
 - **Explicit SDK selection:** Specify the required .NET SDK version through `--sdk-version`.
 
+- **Configurable CLI executable name:** Specify a kebab-case assembly and executable name through the required `--cli-name` parameter when generating Console Application projects.
+
 - **Target framework normalization:** Automatically adjusts the target framework when it exceeds the selected SDK version.
 
 - **SDK-compatible solution format:** Generates `.sln` for .NET SDK 8 and `.slnx` for .NET SDK 9 and later.
@@ -172,9 +174,9 @@ Create a minimal project:
 
 <br>
 
-Create a Console Application:
+Create a Console Application with a custom CLI executable name:
 
-`dotnet new landx-templates -n MyProject --sdk-version 10.0.100 --project-type console`
+`dotnet new landx-templates -n MyConsoleApp --sdk-version 10.0.100 --project-type console --cli-name my-console-app`
 
 <br>
 
@@ -295,11 +297,64 @@ The default project type is **classlib**.
 
 <br>
 
+The `--cli-name` parameter is required when `--project-type console` is selected.
+
+It specifies the generated Console Application's assembly and executable name. Use kebab-case for the CLI name.
+
 Example:
 
-`dotnet new landx-templates -n MyProject --sdk-version 10.0.100 --project-type console`
+`dotnet new landx-templates -n MyConsoleApp --sdk-version 10.0.100 --project-type console --cli-name my-console-app`
+
+The generated source project's `.csproj` includes:
+
+```xml
+<PropertyGroup>
+  <OutputType>Exe</OutputType>
+  <AssemblyName>my-console-app</AssemblyName>
+</PropertyGroup>
+```
+
+The CLI name affects the assembly and executable output names. It does not change the generated project directory, project file name, solution file name, or C# namespace.
 
 If `--project-type` is omitted, the template uses its configured default. The current default is intended to be a Class Library.
+
+---
+
+### CLI Name
+
+The `--cli-name` parameter is required when `--project-type console` is selected.
+
+It specifies the generated Console Application's assembly name and executable name.
+
+<br>
+
+#### Naming Convention
+
+The CLI name must follow the `kebab-case` naming convention.
+
+- Use lowercase letters.
+
+- Separate words with hyphens (-).
+
+- Do not use spaces, underscores (_), or uppercase letters.
+
+<br>
+
+Examples:
+
+| Valid          | Invalid        |
+| -------------- | -------------- |
+| my-console-app | MyConsoleApp   |
+| my-api         | my_api         |
+| file-processor | file processor |
+
+<br>
+
+The template **does not** automatically validate the kebab-case format. Users are responsible for providing a CLI name that follows this convention.
+
+Example:
+
+`dotnet new landx-templates -n MyConsoleApp --sdk-version 10.0.100 --project-type console --cli-name my-console-app`
 
 ---
 
@@ -844,7 +899,7 @@ The solution file is also configured to include the appropriate project folders 
 
 ### Standard Console Application
 
-`dotnet new landx-templates -n MyProject --sdk-version 10.0.100 --project-type console`
+`dotnet new landx-templates -n MyConsoleApp --sdk-version 10.0.100 --project-type console --cli-name my-console-app`
 
 <br>
 
@@ -857,6 +912,10 @@ The solution file is also configured to include the appropriate project folders 
 ### Custom SDK and Target Framework
 
 `dotnet new landx-templates -n MyProject --sdk-version 10.0.100 --target-framework net9.0`
+
+For Console Application projects, the assembly and executable output name can differ from the generated project name through `--cli-name`.
+
+For example, a project named `MyConsoleApp` can generate an assembly named `my-console-app`.
 
 ---
 

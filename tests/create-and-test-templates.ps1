@@ -2,6 +2,7 @@
 #requires -PSEdition Core
 
 using namespace System
+using namespace System.Collections.ObjectModel
 using namespace System.Diagnostics
 using namespace System.Globalization
 using namespace System.IO
@@ -600,6 +601,36 @@ function Invoke-DotnetCliTest {
         [Parameter()]
         [switch] $BuildConfig
     )
+    dynamicparam {
+        if ($ProjectType -eq 'Console') {
+            $parameterAttribute = [ParameterAttribute]::new()
+            
+            $parameterAttribute.Mandatory = $true
+            
+            $attributeCollection = [Collection[Attribute]]::new()
+            
+            $attributeCollection.Add($parameterAttribute)
+            
+            $validateAttribute = [ValidateNotNullOrWhiteSpaceAttribute]::new()
+            
+            $attributeCollection.Add($validateAttribute)
+            
+            $runtimeParameter = [RuntimeDefinedParameter]::new(
+                'CliName',
+                [string],
+                $attributeCollection
+            )
+            
+            $parameterDictionary = [RuntimeDefinedParameterDictionary]::new()
+            
+            $parameterDictionary.Add(
+                'CliName',
+                $runtimeParameter
+            )
+            
+            return $parameterDictionary
+        }
+    }
     process {
         $resolvedArtifact = [Path]::GetFullPath($ArtifactPath, $PWD.ProviderPath)
         
@@ -643,10 +674,14 @@ function Invoke-DotnetCliTest {
                 
                 dotnet run --project $csProjectPath
                 
+                
+                
+                $cliName = $PSBoundParameters['CliName']
+                
                 $exePath = if ($Preset -eq 'Full' -or $BuildConfig) {
-                    "./artifacts/bin/$($artifactName)/debug/$($artifactName).exe"
+                    "./artifacts/bin/$($artifactName)/debug/$($cliName).exe"
                 } else {
-                    "./src/$($artifactName)/bin/Debug/$($TargetFramework)/$($artifactName).exe"
+                    "./src/$($artifactName)/bin/Debug/$($TargetFramework)/$($cliName).exe"
                 }
                 
                 Write-Subsection `
@@ -654,6 +689,20 @@ function Invoke-DotnetCliTest {
                     -Command $exePath
                 
                 & $exePath
+                
+                
+                
+                $dllPath = if ($Preset -eq 'Full' -or $BuildConfig) {
+                    "./artifacts/bin/$($artifactName)/debug/$($cliName).dll"
+                } else {
+                    "./src/$($artifactName)/bin/Debug/$($TargetFramework)/$($cliName).dll"
+                }
+                
+                Write-Subsection `
+                    -ResolvedArtifactPath $resolvedArtifact `
+                    -Command "dotnet $($dllPath)"
+                
+                dotnet $dllPath
             }
         } finally {
             cd $script:Root
@@ -780,7 +829,7 @@ function Invoke-TestCase {
         [ValidateSet('Standard', 'Full', 'Simple', IgnoreCase = $false)]
         [string] $Preset = 'Standard',
         
-        [Alias('tgt-fw', 'tgt-frmwk', 'tgt-fmk')]
+        [Alias('tfm', 'tgt-fw', 'tgt-frmwk', 'tgt-fmk')]
         [ValidateSet('net8.0', 'net9.0', 'net10.0', 'net11.0', IgnoreCase = $false)]
         [Parameter(Position = 4)]
         [ValidateNotNullOrWhiteSpace()]
@@ -805,6 +854,36 @@ function Invoke-TestCase {
         [Parameter()]
         [switch] $BuildConfig
     )
+    dynamicparam {
+        if ($ProjectType -eq 'Console') {
+            $parameterAttribute = [ParameterAttribute]::new()
+            
+            $parameterAttribute.Mandatory = $true
+            
+            $attributeCollection = [Collection[Attribute]]::new()
+            
+            $attributeCollection.Add($parameterAttribute)
+            
+            $validateAttribute = [ValidateNotNullOrWhiteSpaceAttribute]::new()
+            
+            $attributeCollection.Add($validateAttribute)
+            
+            $runtimeParameter = [RuntimeDefinedParameter]::new(
+                'CliName',
+                [string],
+                $attributeCollection
+            )
+            
+            $parameterDictionary = [RuntimeDefinedParameterDictionary]::new()
+            
+            $parameterDictionary.Add(
+                'CliName',
+                $runtimeParameter
+            )
+            
+            return $parameterDictionary
+        }
+    }
     process {
         $null             = $script:AssertionResult.Clear()
         
@@ -827,12 +906,24 @@ function Invoke-TestCase {
             [File]::WriteAllText($logFile, $script:AssertionResult.ToString(), [Encoding]::UTF8)
         }
         
-        Invoke-DotnetCliTest `
-            -ArtifactPath $ArtifactPath `
-            -ProjectType $ProjectType `
-            -Preset $Preset `
-            -TargetFramework $TargetFramework `
-            -BuildConfig:$BuildConfig
+        if ($PSBoundParameters.ContainsKey('CliName')) {
+            $cliNameValue = $PSBoundParameters['CliName']
+            
+            Invoke-DotnetCliTest `
+                -ArtifactPath $ArtifactPath `
+                -ProjectType $ProjectType `
+                -Preset $Preset `
+                -TargetFramework $TargetFramework `
+                -BuildConfig:$BuildConfig `
+                -CliName $cliNameValue
+        } else {
+            Invoke-DotnetCliTest `
+                -ArtifactPath $ArtifactPath `
+                -ProjectType $ProjectType `
+                -Preset $Preset `
+                -TargetFramework $TargetFramework `
+                -BuildConfig:$BuildConfig
+        }
     }
 }
 
@@ -1000,8 +1091,8 @@ try {
     dotnet new landx-templates -n T02.SimplePreset -o T02.SimplePreset --sdk-version 10 --preset simple
     Invoke-TestCase -ArtifactPath ./T02.SimplePreset -ProjectType ClassLib -LicenseType Generic -Preset Simple
 
-    dotnet new landx-templates -n T03.DefaultConsole -o T03.DefaultConsole --sdk-version 10 --project-type console
-    Invoke-TestCase -ArtifactPath ./T03.DefaultConsole -ProjectType Console -LicenseType Generic
+    dotnet new landx-templates -n T03.DefaultConsole -o T03.DefaultConsole --sdk-version 10 --project-type console --cli-name t03-default-console
+    Invoke-TestCase -ArtifactPath ./T03.DefaultConsole -ProjectType Console -LicenseType Generic -CliName t03-default-console
 
     dotnet new landx-templates -n T04.StandardWithBenchmarks -o T04.StandardWithBenchmarks --sdk-version 10 --benchmarks
     Invoke-TestCase -ArtifactPath ./T04.StandardWithBenchmarks -ProjectType ClassLib -LicenseType Generic -Benchmarks
@@ -1063,20 +1154,20 @@ try {
     dotnet new landx-templates -n B08.FullWithSpecifiedTargetFramework -o B08.FullWithSpecifiedTargetFramework --preset full --target-framework 8 --sdk-version 10
     Invoke-TestCase -ArtifactPath ./B08.FullWithSpecifiedTargetFramework -ProjectType ClassLib -LicenseType Generic -Preset Full -TargetFramework 'net8.0'
 
-    dotnet new landx-templates -n B09.ConsoleFull -o B09.ConsoleFull --sdk-version 10 --preset full --project-type console
-    Invoke-TestCase -ArtifactPath ./B09.ConsoleFull -ProjectType Console -LicenseType Generic -Preset Full
+    dotnet new landx-templates -n B09.ConsoleFull -o B09.ConsoleFull --sdk-version 10 --preset full --project-type console --cli-name b09-console-full
+    Invoke-TestCase -ArtifactPath ./B09.ConsoleFull -ProjectType Console -LicenseType Generic -Preset Full -CliName b09-console-full
 
     dotnet new landx-templates -n B10.ClassLibWithSpecifiedTargetFramework -o B10.ClassLibWithSpecifiedTargetFramework --project-type classlib --target-framework 9 --sdk-version 10
     Invoke-TestCase -ArtifactPath ./B10.ClassLibWithSpecifiedTargetFramework -ProjectType ClassLib -LicenseType Generic -TargetFramework 'net9.0'
 
-    dotnet new landx-templates -n B11.ConsoleWithSpecifiedTargetFramework -o B11.ConsoleWithSpecifiedTargetFramework --project-type console --target-framework 10 --sdk-version 10
-    Invoke-TestCase -ArtifactPath ./B11.ConsoleWithSpecifiedTargetFramework -ProjectType Console -LicenseType Generic -TargetFramework 'net10.0'
+    dotnet new landx-templates -n B11.ConsoleWithSpecifiedTargetFramework -o B11.ConsoleWithSpecifiedTargetFramework --project-type console --target-framework 10 --sdk-version 10 --cli-name b11-console-tfm
+    Invoke-TestCase -ArtifactPath ./B11.ConsoleWithSpecifiedTargetFramework -ProjectType Console -LicenseType Generic -TargetFramework 'net10.0' -CliName b11-console-tfm
 
     dotnet new landx-templates -n B12.ClassLibWithSpecifiedTargetFrameworkBenchmarks -o B12.ClassLibWithSpecifiedTargetFrameworkBenchmarks --project-type classlib --target-framework 8 --benchmarks --sdk-version 10
     Invoke-TestCase -ArtifactPath ./B12.ClassLibWithSpecifiedTargetFrameworkBenchmarks -ProjectType ClassLib -LicenseType Generic -Benchmarks -TargetFramework 'net8.0'
 
-    dotnet new landx-templates -n B13.ConsoleWithSpecifiedTargetFrameworkBenchmarks -o B13.ConsoleWithSpecifiedTargetFrameworkBenchmarks --project-type console --target-framework 11 --benchmarks --sdk-version 11
-    Invoke-TestCase -ArtifactPath ./B13.ConsoleWithSpecifiedTargetFrameworkBenchmarks -ProjectType Console -LicenseType Generic -Benchmarks -TargetFramework 'net11.0'
+    dotnet new landx-templates -n B13.ConsoleWithSpecifiedTargetFrameworkBenchmarks -o B13.ConsoleWithSpecifiedTargetFrameworkBenchmarks --project-type console --target-framework 11 --benchmarks --sdk-version 11 --cli-name b13-console-tfm-bench
+    Invoke-TestCase -ArtifactPath ./B13.ConsoleWithSpecifiedTargetFrameworkBenchmarks -ProjectType Console -LicenseType Generic -Benchmarks -TargetFramework 'net11.0' -CliName b13-console-tfm-bench
 
     dotnet new landx-templates -n B14.DefaultClassLibWithSln -o B14.DefaultClassLibWithSln --sdk-version 8 --target-framework 8
     Invoke-TestCase -ArtifactPath ./B14.DefaultClassLibWithSln -ProjectType ClassLib -LicenseType Generic -Outdated -TargetFramework 'net8.0'

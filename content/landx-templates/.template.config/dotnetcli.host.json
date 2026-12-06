@@ -5,6 +5,10 @@
             "longName": "project-type",
             "shortName": "pt"
         },
+        "CliName": {
+            "longName": "cli-name",
+            "shortName": "cn"
+        },
         "Benchmarks": {
             "longName": "benchmarks",
             "shortName": "bm"

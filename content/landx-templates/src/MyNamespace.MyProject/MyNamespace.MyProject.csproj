@@ -9,6 +9,7 @@
     <!--#endif -->
     <!--#if (ProjectType == 'console') -->
     <OutputType>Exe</OutputType>
+    <AssemblyName>__CliName__</AssemblyName>
     <!--#endif -->
     <!--#if (ProjectType == 'console' && !IsSdk8) -->
     <AppHostDotNetSearch>AppLocal;EnvironmentVariable;Global</AppHostDotNetSearch>
