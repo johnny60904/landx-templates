@@ -124,6 +124,8 @@ Download the .NET SDK:
 
 - Include optional architecture documentation and GitHub Actions workflows.
 
+- AppHost runtime discovery: Configures published Console Application executables to search for .NET Runtime installations in app-local, environment-variable, and global locations when targeting .NET 9 or later.
+
 - Support centralized MSBuild and NuGet package configuration.
 
 - Centralized artifacts output: Enables the .NET SDK artifacts output layout through `UseArtifactsOutput` when `--build-config` or `--preset full` is selected.
@@ -175,11 +177,17 @@ For all supported values, normalization rules, examples, and generated project d
 
 LanDX.Templates provides additional MSBuild configuration for generated projects:
 
+- **AppHost runtime discovery**: Console Application projects targeting .NET 9 or later configure AppHostDotNetSearch to include AppLocal, EnvironmentVariable, and Global runtime search locations. This setting is generated directly in the Console project's .csproj.
+
 - **Centralized artifacts output**: When `--build-config` or `--preset full` is enabled, the generated `Directory.Build.props` sets `UseArtifactsOutput` to true. The .NET SDK then organizes build, intermediate, publish, and package outputs under the centralized artifacts/ directory.
 
 The configuration has different scopes:
 
+- AppHost runtime discovery applies only to generated Console Application projects targeting .NET 9 or later.
+
 - Centralized artifacts output applies to all generated projects covered by the root Directory.Build.props, including source, test, and benchmark projects.
+
+AppHostDotNetSearch configures runtime discovery for the published native AppHost executable. It does not configure SDK discovery or change the runtime discovery behavior of `dotnet <Application>.dll`.
 
 The artifacts output layout changes the default output directory structure. It does not automatically publish every project into a custom dist/ directory.
 

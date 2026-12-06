@@ -10,6 +10,9 @@
     <!--#if (ProjectType == 'console') -->
     <OutputType>Exe</OutputType>
     <!--#endif -->
+    <!--#if (ProjectType == 'console' && !IsSdk8) -->
+    <AppHostDotNetSearch>AppLocal;EnvironmentVariable;Global</AppHostDotNetSearch>
+    <!--#endif -->
     <PackageLicenseExpression>~~license~~</PackageLicenseExpression>
   </PropertyGroup>
 

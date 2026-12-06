@@ -44,6 +44,8 @@ It provides a consistent project structure, configurable target frameworks, and 
 
 - **Optional GitHub Actions:** Include workflow configuration with `--github-actions`.
 
+- **AppHost runtime discovery:** Configures published Console Application executables to search app-local, environment-variable, and global .NET Runtime locations when targeting .NET 9 or later.
+
 - **Optional shared build configuration:** Include centralized MSBuild and NuGet configuration with `--build-config`.
 
 - **Centralized artifacts output**: Uses the .NET SDK artifacts output layout through `UseArtifactsOutput` when `--build-config` or `--preset full` is enabled.
@@ -473,6 +475,49 @@ Optional components are excluded unless enabled by the selected preset or explic
 ### Build and Runtime Configuration
 
 LanDX.Templates generates additional MSBuild configuration to improve runtime discovery and organize build outputs.
+
+<br>
+
+#### AppHost .NET Runtime Discovery
+
+For Console Application projects targeting .NET SDK 9 or later, the template configures AppHostDotNetSearch directly in the generated source project's .csproj:
+
+```xml
+<PropertyGroup>
+  <AppHostDotNetSearch>AppLocal;EnvironmentVariable;Global</AppHostDotNetSearch>
+</PropertyGroup>
+```
+
+<br>
+
+The configured search locations are:
+
+| Value               | Description                                                                 |
+| ------------------- | --------------------------------------------------------------------------- |
+| AppLocal            | Searches for a .NET Runtime installation alongside the AppHost executable.  |
+| EnvironmentVariable | Allows runtime discovery through environment variables such as DOTNET_ROOT. |
+| Global              | Searches registered and default global .NET installation locations.         |
+
+<br>
+
+This configuration applies only to Console Application projects. It is not generated for Class Library projects.
+
+The setting is available with .NET SDK 9 and later. Projects generated with .NET SDK 8 do not include this property.
+
+<br>
+
+**Important distinctions:**
+
+- AppHostDotNetSearch configures .NET Runtime discovery, not .NET SDK discovery.
+
+- It affects the native AppHost executable, particularly when running a published application directly through its .exe file.
+
+- It does not change the runtime discovery behavior of dotnet MyApp.dll.
+
+- The application still requires a compatible .NET Runtime unless it is published as self-contained.
+
+<br>
+<br>
 
 #### Centralized Artifacts Output
 
