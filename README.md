@@ -46,6 +46,8 @@ It provides a consistent project structure, configurable target frameworks, and 
 
 - **Optional shared build configuration:** Include centralized MSBuild and NuGet configuration with `--build-config`.
 
+- **Centralized artifacts output**: Uses the .NET SDK artifacts output layout through `UseArtifactsOutput` when `--build-config` or `--preset full` is enabled.
+
 - **Configurable licensing:** Select from 10 supported open-source licenses.
 
 - **License-aware source headers:** Automatically generates SPDX identifiers, copyright notices, and license-specific headers in generated C# source files.
@@ -415,6 +417,8 @@ The full preset enables the equivalent of the following options:
 
 - `--build-config`
 
+- Centralized build, intermediate, publish, and package output directories through `UseArtifactsOutput`.
+
 - Latest stable LTS target framework selection
 
 The exact SDK and target framework versions depend on the template's normalization rules and the available version metadata.
@@ -444,7 +448,7 @@ The following switches enable additional files or directories.
 | `--docs`           | Includes the **docs**/ directory and architecture decision records.                                            |
 | `--github-actions` | Includes the **.github**/ directory and workflow configuration.                                                |
 | `--benchmarks`     | Includes the **benchmarks**/ directory and benchmark project.                                                  |
-| `--build-config`   | Includes shared **MSBuild** and **NuGet** configuration files and relocate them to the generated project root. |
+| `--build-config`   | Includes shared **MSBuild** and **NuGet** configuration files, relocates them to the generated project root, and enables centralized artifacts output. |
 
 <br>
 <br>
@@ -463,6 +467,59 @@ For example:
 `dotnet new landx-templates -n MyProject --sdk-version 10.0.100 --docs --github-actions --benchmarks --build-config`
 
 Optional components are excluded unless enabled by the selected preset or explicit options, subject to the precedence rules described in this document.
+
+---
+
+### Build and Runtime Configuration
+
+LanDX.Templates generates additional MSBuild configuration to improve runtime discovery and organize build outputs.
+
+#### Centralized Artifacts Output
+
+When `--build-config` or `--preset full` is enabled, the generated Directory.Build.props includes:
+
+```xml
+<PropertyGroup>
+  <UseArtifactsOutput>true</UseArtifactsOutput>
+</PropertyGroup>
+```
+
+This enables the .NET SDK's centralized artifacts output layout.
+
+Instead of distributing build outputs across individual project directories, the SDK organizes them under a shared artifacts/ directory.
+
+<br>
+
+Typical output directories include:
+
+| Output              | Default artifacts location             |
+| ------------------- | -------------------------------------- |
+| Build output        | `artifacts/bin/<project>/<pivot>/`     |
+| Intermediate output | `artifacts/obj/<project>/<pivot>/`     |
+| Publish output      | `artifacts/publish/<project>/<pivot>/` |
+| Package output      | `artifacts/package/<project>/<pivot>/` |
+
+<br>
+
+The exact directory structure depends on the build configuration, target framework, runtime identifier, and other build properties.
+
+Because Directory.Build.props applies to projects beneath its directory, this configuration covers all generated projects, including:
+
+- Source projects.
+
+- Test projects.
+
+- Benchmark projects.
+
+<br>
+
+**Important notes**:
+
+- This feature is enabled through `--build-config` or `--preset full`.
+
+- It is not limited to Console Application projects.
+
+- It does not automatically create a custom dist/ directory. Use the appropriate output options when a specific publish destination is required.
 
 ---
 

@@ -486,3 +486,5 @@ $RECYCLE.BIN/
 **/bin/
 **/obj/
 artifacts/
+tests/artifacts/
+tests/logs/

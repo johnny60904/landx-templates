@@ -126,6 +126,8 @@ Download the .NET SDK:
 
 - Support centralized MSBuild and NuGet package configuration.
 
+- Centralized artifacts output: Enables the .NET SDK artifacts output layout through `UseArtifactsOutput` when `--build-config` or `--preset full` is selected.
+
 - Support 10 open-source licenses.
 
 - Generate license-specific SPDX identifiers, copyright notices, and license headers in C# source files.
@@ -166,6 +168,20 @@ The default target framework is net10.0.
 The default preset is standard. The full preset enables optional components and automatic stable LTS target framework selection, subject to explicit parameter precedence.
 
 For all supported values, normalization rules, examples, and generated project details, see the full documentation.
+
+<br>
+
+### Build and Runtime Configuration
+
+LanDX.Templates provides additional MSBuild configuration for generated projects:
+
+- **Centralized artifacts output**: When `--build-config` or `--preset full` is enabled, the generated `Directory.Build.props` sets `UseArtifactsOutput` to true. The .NET SDK then organizes build, intermediate, publish, and package outputs under the centralized artifacts/ directory.
+
+The configuration has different scopes:
+
+- Centralized artifacts output applies to all generated projects covered by the root Directory.Build.props, including source, test, and benchmark projects.
+
+The artifacts output layout changes the default output directory structure. It does not automatically publish every project into a custom dist/ directory.
 
 ---
 
