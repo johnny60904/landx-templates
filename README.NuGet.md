@@ -32,7 +32,7 @@ Create a Class Library using the default configuration:
 
 Create a minimal project:
 
-`dotnet new landx-templates -n MyProject --sdk-version 10.0.100 --simple`
+`dotnet new landx-templates -n MyProject --sdk-version 10.0.100 --preset simple`
 
 Create a Console Application:
 
@@ -82,9 +82,9 @@ For example, specifying `--sdk-version 8.0.428` together with `--target-framewor
 
 The template ***does not validate*** whether an arbitrary SDK version exists or is available for installation.
 
-Users are responsble for specifying a valid and available .NET SDK version. An unsupported SDK version may allow project generation to  succeed but cause subsequent .NET CLI operations to fail during SDK resolution.
+Users are responsible for specifying a valid and available .NET SDK version. An unsupported SDK version may allow project generation to succeed but cause subsequent .NET CLI operations to fail during SDK resolution.
 
-Verify the requested SDK version against the official .NET release information before generateing a project.
+Verify the requested SDK version against the official .NET release information before generating a project.
 
 [&rarr; .NET SDK Releases](https://dotnet.microsoft.com/download/dotnet)
 
@@ -136,24 +136,15 @@ Download the .NET SDK:
 
 ---
 
-## Required Options
-
-| Option               | Description                                                                     |
-|----------------------|---------------------------------------------------------------------------------|
-| `--sdk-version`      | Configures the SDK version in global.json.                                      | 
-
----
-
 ## Common Options
 
 | Option               | Description                                                                       |
 |----------------------|---------------------------------------------------------------------------------- |
-| `--sdk-version`      | **Required.** Specifies the .NET SDK version used by the generated `global.json`. |
+| `--sdk-version`      | **`Required.`** Specifies the .NET SDK version used by the generated `global.json`. |
 | `--project-type`     | Selects `classlib` (default), `lib`, or `console`.                                |
-| `--simple`           | Generates a minimal project without tests or optional components.                 |
-| `--preset`           | Selects `standard` (default) or `full`.                                           |
+| `--preset`           | Selects `standard` (default), `full`, or `simple`.                                |
 | `--test-runner`      | Selects `VSTest` (default) or `MTP`.                                              |
-| `--target-framework` | Selects the target framework: .NET 8, 9, 10 (default), or 11. Automatically normalized when it exceeds the selected SDK version. |
+| `--target-framework` | Selects the target framework: .NET 8, 9, 10 (default), or 11. The effective target framework is normalized according to SDK compatibility. |
 | `--benchmarks`       | Includes the benchmark project.                                                   |
 | `--docs`             | Includes architecture documentation.                                              |
 | `--github-actions`   | Includes GitHub Actions workflows.                                                |
@@ -165,10 +156,6 @@ Download the .NET SDK:
 | `--github-repo`      |  Sets the repository name used in generated README links and badges.              |
 
 <br>
-
-When `--simple` and `--benchmarks` are specified together, `--simple` takes precedence.
-
-When `--simple` and `--preset full` are specified together, `--preset full` takes precedence.
 
 The default project type is classlib (lib).
 
@@ -188,7 +175,7 @@ Use `--test-runner` to select the test runner for the generated test project.
 
 | Value   | Description                            |
 | ------- | -------------------------------------- |
-| `VTest` | Uses the VSTest test runner (default). | 
+| `VSTest` | Uses the VSTest test runner (default). | 
 | `MTP`   | Uses Microsoft.Testing.Platform.       |
 
 Example:
@@ -243,7 +230,7 @@ The selected license determines the license file or files generated in the proje
 | GPL-3.0-only  | COPYING                 |
 | LGPL-2.1-only | COPYING, COPYING.LESSER |
 | AGPL-3.0-only | COPYING                 |
-| MPL           | LICENSE                 |
+| MPL-2.0       | LICENSE                 |
 
 You can also customize the copyright information:
 

@@ -48,12 +48,6 @@
         }
       ]
     },
-    "Simple": {
-      "type": "parameter",
-      "datatype": "bool",
-      "defaultValue": "false",
-      "description": "Generate only the main project"
-    },
     "Benchmarks": {
       "type": "parameter",
       "datatype": "bool",
@@ -355,10 +349,16 @@
       "description": "Feature preset",
       "choices": [
         {
-          "choice": "standard"
+          "choice": "standard",
+          "description": "Standard project configuration"
         },
         {
-          "choice": "full"
+          "choice": "full",
+          "description": "Full project configuration"
+        },
+        {
+          "choice": "simple",
+          "description": "Minimal project configuration"
         }
       ]
     },
@@ -656,7 +656,7 @@
     {
       "source": "tests/",
       "target": "tests/",
-      "condition": "(!Simple || Preset == 'full')",
+      "condition": "(Preset != 'simple')",
       "exclude": [
         "**/[Bb]in/**",
         "**/[Oo]bj/**",
@@ -666,7 +666,7 @@
     {
       "source": "benchmarks/",
       "target": "benchmarks/",
-      "condition": "(Preset == 'full' || (!Simple && Benchmarks))",
+      "condition": "(Preset == 'full' || Benchmarks)",
       "exclude": [
         "**/[Bb]in/**",
         "**/[Oo]bj/**",

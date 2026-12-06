@@ -482,9 +482,7 @@ $RECYCLE.BIN/
 *.swp
 
 # Custom
-.vs/
+**/.vs/
 **/bin/
 **/obj/
-tests/artifacts/
-tests/logs/
 artifacts/

@@ -24,7 +24,7 @@ It provides a consistent project structure, configurable target frameworks, and 
 
 - **Multiple project types:** Generate Class Library or Console Application projects.
 
-- **Configurable project structure:** Choose the standard or full preset, or use `--simple` for a minimal setup.
+- **Configurable project structure:** Choose from three project configuration presets: `standard`, `full`, and `simple`.
 
 - **Explicit SDK selection:** Specify the required .NET SDK version through `--sdk-version`.
 
@@ -164,7 +164,7 @@ Create a project in a specific directory, use `--output` / `-o` (short name):
 
 Create a minimal project:
 
-`dotnet new landx-templates -n MyProject --sdk-version 10.0.100 --simple`
+`dotnet new landx-templates -n MyProject --sdk-version 10.0.100 --preset simple`
 
 <br>
 
@@ -381,6 +381,7 @@ Use `--preset` / `-ps` (short name) to select a predefined project configuration
 | ---------- | ----------- |
 | `standard` | Includes the common project files, source project, and test project. |
 | `full`     | Enables the optional documentation, GitHub Actions, benchmarks, and build configuration, together with automatic LTS SDK and target framework selection. |
+| `simple`   | Generates a minimal project containing the common project files and source project, without the test project by default. |
 
 <br>
 
@@ -388,15 +389,15 @@ The default preset is **standard**.
 
 <br>
 
-When `--simple` and `--preset full` are specified together, `--preset full` takes precedence. 
+#### Standard Preset
 
-<br>
-
-Create a standard project:
+Create a project using the standard configuration:
 
 `dotnet new landx-templates -n MyProject --sdk-version 10.0.100 --preset standard`
 
 <br>
+
+#### Full Preset
 
 Create a full project:
 
@@ -418,17 +419,17 @@ The full preset enables the equivalent of the following options:
 
 The exact SDK and target framework versions depend on the template's normalization rules and the available version metadata.
 
----
+<br>
 
-### Simple Mode
+#### Simple Preset
 
-Use `--simple` / `-smp` (short name) to generate a minimal project structure.
+Create a minimal project:
 
-`dotnet new landx-templates -n MyProject --sdk-version 10.0.100 --simple`
+`dotnet new landx-templates -n MyProject --sdk-version 10.0.100 --preset simple`
 
-The simple configuration includes the common project files and source project, without the test project or optional components.
+This simple preset generates the common project files and source project without the test project by default.
 
-When `--simple` and `--benchmarks` are specified together, `--simple` takes precedence and the benchmark project is not included.
+Explicitly specified optional components are handled according to their respective configuration conditions.
 
 ---
 
@@ -695,7 +696,7 @@ MyNamespace.MyProject/
 │       ├── MyNamespace.MyProject.csproj
 │       ├── MyClass.cs
 │       └── Program.cs              # Console only
-├── tests/                          # Excluded by --simple
+├── tests/                          # Excluded by --preset simple
 │   └── MyNamespace.MyProject.Tests/
 │       ├── MyNamespace.MyProject.Tests.csproj
 │       └── UnitTest1.cs
@@ -736,7 +737,7 @@ The solution file is also configured to include the appropriate project folders 
 
 ### Minimal Class Library
 
-`dotnet new landx-templates -n MyProject --sdk-version 10.0.100 --simple --project-type classlib`
+`dotnet new landx-templates -n MyProject --sdk-version 10.0.100 --preset simple --project-type classlib`
 
 <br>
 
@@ -800,7 +801,7 @@ LanDX.Templates/
 │   ├── logs/                            # Structural assertion reports
 │   └── create-and-test-templates.ps1    # Local test automation
 ├── docs/
-│   └── architecture-decision-record.md
+│   └── architecture-decision-records.md
 ├── LanDX.Templates.csproj
 ├── LICENSE
 ├── README.md
@@ -815,7 +816,7 @@ The `tests/` directory contains the local template verification script, generate
 
 - `tests/artifacts/` stores projects generated during test execution.
 
-- `tests/logs/` stores per-test-case structureal assertion reports.
+- `tests/logs/` stores per-test-case structural assertion reports.
 
 Build output and intermediate files are generated under **bin/** and **obj/** when applicable.
 
@@ -887,12 +888,11 @@ tests/
 ├── artifacts/
 │   ├── T01.DefaultClassLibrary/
 │   ├── ...
-│   └── B16.NormalizedCorrespondingTfm/
+│   └── B15.NormalizedCorrespondingTfm/
 ├── logs/
 │   ├── T01.DefaultClassLibrary.log
 │   ├── ...
-│   ├── B15.DefaultClassLibWithSln.log
-│   └── B16.NormalizedCorrespondingTfm.log
+│   └── B15.NormalizedCorrespondingTfm.log
 └── create-and-test-templates.ps1
 ```
 
@@ -966,8 +966,8 @@ The test suite is organized into the following test groups:
 
 | Test Group | Coverage |
 | ---------- | -------- |
-| T01-T15 | Default configurations, Class Library and Console Application generation, simple mode, optional components, SDK and target framework selection, license, and VSTest/MTP configurations. |
-| B01-B16 | Combined parameter configurations, feature precedence, preset interactions, SDK and target framework compatibility, project type variations, benchmark integration, and solution format selection. |
+| T01-T15 | Default configurations, Class Library and Console Application generation, presets, optional components, SDK and target framework selection, license, and VSTest/MTP configurations. |
+| B01-B15 | Combined parameter configurations, feature precedence, preset interactions, SDK and target framework compatibility, project type variations, benchmark integration, and solution format selection. |
 | C00-C01 | .NET CLI help output and template discovery commands. |
 | E00-E04 | Negative test cases covering missing required parameters and unsupported parameter values. |
 
@@ -1064,11 +1064,7 @@ Build the NuGet package from the repository root:
 
 `dotnet pack -c Release`
 
-The package is generated under the configured output directory. With the current default project configuration, the initial package was produced at:
-
-`bin/Release/LanDX.Templates.1.0.0.nupkg`
-
-The output path and package version may change with project configuration and release updates.
+The generated NuGet package is written to the configured package output directory.
 
 Before publishing, verify the package contents, package metadata, version, template configuration, and generated project behavior.
 
