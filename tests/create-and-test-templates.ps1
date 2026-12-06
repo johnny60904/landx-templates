@@ -588,7 +588,17 @@ function Invoke-DotnetCliTest {
         [Alias('prst')]
         [Parameter(Position = 2)]
         [ValidateSet('Standard', 'Full', 'Simple', IgnoreCase = $false)]
-        [string] $Preset = 'Standard'
+        [string] $Preset = 'Standard',
+        
+        [Alias('tgt-fw', 'tgt-frmwk', 'tgt-fmk')]
+        [ValidateSet('net8.0', 'net9.0', 'net10.0', 'net11.0', IgnoreCase = $false)]
+        [Parameter(Position = 3)]
+        [ValidateNotNullOrWhiteSpace()]
+        [string] $TargetFramework = "net10.0",
+        
+        [Alias('bld-conf', 'bld-cfg')]
+        [Parameter()]
+        [switch] $BuildConfig
     )
     process {
         $resolvedArtifact = [Path]::GetFullPath($ArtifactPath, $PWD.ProviderPath)
@@ -610,9 +620,9 @@ function Invoke-DotnetCliTest {
             
             Write-Subsection `
                 -ResolvedArtifactPath $resolvedArtifact `
-                -Command 'dotnet build --no-restore'
+                -Command 'dotnet build -c Debug --no-restore'
             
-            dotnet build --no-restore
+            dotnet build -c Debug --no-restore
             
             if ($Preset -ne 'Simple') {
                 Write-Subsection `
@@ -632,6 +642,18 @@ function Invoke-DotnetCliTest {
                     -CommandPath """$($csProjectPath)"""
                 
                 dotnet run --project $csProjectPath
+                
+                $exePath = if ($Preset -eq 'Full' -or $BuildConfig) {
+                    "./artifacts/bin/$($artifactName)/debug/$($artifactName).exe"
+                } else {
+                    "./src/$($artifactName)/bin/Debug/$($TargetFramework)/$($artifactName).exe"
+                }
+                
+                Write-Subsection `
+                    -ResolvedArtifactPath $resolvedArtifact `
+                    -Command $exePath
+                
+                & $exePath
             }
         } finally {
             cd $script:Root
@@ -758,6 +780,12 @@ function Invoke-TestCase {
         [ValidateSet('Standard', 'Full', 'Simple', IgnoreCase = $false)]
         [string] $Preset = 'Standard',
         
+        [Alias('tgt-fw', 'tgt-frmwk', 'tgt-fmk')]
+        [ValidateSet('net8.0', 'net9.0', 'net10.0', 'net11.0', IgnoreCase = $false)]
+        [Parameter(Position = 4)]
+        [ValidateNotNullOrWhiteSpace()]
+        [string] $TargetFramework = "net10.0",
+        
         [Alias('bench')]
         [Parameter()]
         [switch] $Benchmarks,
@@ -802,7 +830,9 @@ function Invoke-TestCase {
         Invoke-DotnetCliTest `
             -ArtifactPath $ArtifactPath `
             -ProjectType $ProjectType `
-            -Preset $Preset
+            -Preset $Preset `
+            -TargetFramework $TargetFramework `
+            -BuildConfig:$BuildConfig
     }
 }
 
@@ -989,7 +1019,7 @@ try {
     Invoke-TestCase -ArtifactPath ./T08.SpecifiedSdkVersion -ProjectType ClassLib -LicenseType Generic
 
     dotnet new landx-templates -n T09.SpecifiedTargetFramework -o T09.SpecifiedTargetFramework --sdk-version 10 --target-framework 9
-    Invoke-TestCase -ArtifactPath ./T09.SpecifiedTargetFramework -ProjectType ClassLib -LicenseType Generic
+    Invoke-TestCase -ArtifactPath ./T09.SpecifiedTargetFramework -ProjectType ClassLib -LicenseType Generic -TargetFramework 'net9.0'
 
     dotnet new landx-templates -n T10.FullPreset -o T10.FullPreset --sdk-version 10 --preset full
     Invoke-TestCase -ArtifactPath ./T10.FullPreset -ProjectType ClassLib -LicenseType Generic -Preset Full
@@ -1031,28 +1061,28 @@ try {
     Invoke-TestCase -ArtifactPath ./B07.FullWithSpecifiedSdkVersion -ProjectType ClassLib -LicenseType Generic -Preset Full
 
     dotnet new landx-templates -n B08.FullWithSpecifiedTargetFramework -o B08.FullWithSpecifiedTargetFramework --preset full --target-framework 8 --sdk-version 10
-    Invoke-TestCase -ArtifactPath ./B08.FullWithSpecifiedTargetFramework -ProjectType ClassLib -LicenseType Generic -Preset Full
+    Invoke-TestCase -ArtifactPath ./B08.FullWithSpecifiedTargetFramework -ProjectType ClassLib -LicenseType Generic -Preset Full -TargetFramework 'net8.0'
 
     dotnet new landx-templates -n B09.ConsoleFull -o B09.ConsoleFull --sdk-version 10 --preset full --project-type console
     Invoke-TestCase -ArtifactPath ./B09.ConsoleFull -ProjectType Console -LicenseType Generic -Preset Full
 
     dotnet new landx-templates -n B10.ClassLibWithSpecifiedTargetFramework -o B10.ClassLibWithSpecifiedTargetFramework --project-type classlib --target-framework 9 --sdk-version 10
-    Invoke-TestCase -ArtifactPath ./B10.ClassLibWithSpecifiedTargetFramework -ProjectType ClassLib -LicenseType Generic
+    Invoke-TestCase -ArtifactPath ./B10.ClassLibWithSpecifiedTargetFramework -ProjectType ClassLib -LicenseType Generic -TargetFramework 'net9.0'
 
     dotnet new landx-templates -n B11.ConsoleWithSpecifiedTargetFramework -o B11.ConsoleWithSpecifiedTargetFramework --project-type console --target-framework 10 --sdk-version 10
-    Invoke-TestCase -ArtifactPath ./B11.ConsoleWithSpecifiedTargetFramework -ProjectType Console -LicenseType Generic
+    Invoke-TestCase -ArtifactPath ./B11.ConsoleWithSpecifiedTargetFramework -ProjectType Console -LicenseType Generic -TargetFramework 'net10.0'
 
     dotnet new landx-templates -n B12.ClassLibWithSpecifiedTargetFrameworkBenchmarks -o B12.ClassLibWithSpecifiedTargetFrameworkBenchmarks --project-type classlib --target-framework 8 --benchmarks --sdk-version 10
-    Invoke-TestCase -ArtifactPath ./B12.ClassLibWithSpecifiedTargetFrameworkBenchmarks -ProjectType ClassLib -LicenseType Generic -Benchmarks
+    Invoke-TestCase -ArtifactPath ./B12.ClassLibWithSpecifiedTargetFrameworkBenchmarks -ProjectType ClassLib -LicenseType Generic -Benchmarks -TargetFramework 'net8.0'
 
     dotnet new landx-templates -n B13.ConsoleWithSpecifiedTargetFrameworkBenchmarks -o B13.ConsoleWithSpecifiedTargetFrameworkBenchmarks --project-type console --target-framework 11 --benchmarks --sdk-version 11
-    Invoke-TestCase -ArtifactPath ./B13.ConsoleWithSpecifiedTargetFrameworkBenchmarks -ProjectType Console -LicenseType Generic -Benchmarks
+    Invoke-TestCase -ArtifactPath ./B13.ConsoleWithSpecifiedTargetFrameworkBenchmarks -ProjectType Console -LicenseType Generic -Benchmarks -TargetFramework 'net11.0'
 
     dotnet new landx-templates -n B14.DefaultClassLibWithSln -o B14.DefaultClassLibWithSln --sdk-version 8 --target-framework 8
-    Invoke-TestCase -ArtifactPath ./B14.DefaultClassLibWithSln -ProjectType ClassLib -LicenseType Generic -Outdated
+    Invoke-TestCase -ArtifactPath ./B14.DefaultClassLibWithSln -ProjectType ClassLib -LicenseType Generic -Outdated -TargetFramework 'net8.0'
 
     dotnet new landx-templates -n B15.NormalizedCorrespondingTfm -o B15.NormalizedCorrespondingTfm --sdk-version 9 --target-framework 10
-    Invoke-TestCase -ArtifactPath ./B15.NormalizedCorrespondingTfm -ProjectType ClassLib -LicenseType Generic
+    Invoke-TestCase -ArtifactPath ./B15.NormalizedCorrespondingTfm -ProjectType ClassLib -LicenseType Generic -TargetFramework 'net10.0'
 
     Invoke-CommandTestCase `
         -Name C00.ShowHelpInfo `
