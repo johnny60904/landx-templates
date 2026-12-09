@@ -92,11 +92,11 @@
               },
               {
                 "regex": "^(latest|sts|11|11\\.0)$",
-                "replacement": "11.0.100"
+                "replacement": "11.0.101"
               },
               {
                 "regex": "^(lts|10|10\\.0)$",
-                "replacement": "10.0.404"
+                "replacement": "10.0.405"
               },
               {
                 "regex": "^(8|8\\.0)$",
@@ -635,12 +635,12 @@
       ]
     },
     {
-      "source": "solutions/dotnet-8/",
+      "source": "solutions/dotnet8/",
       "target": "./",
       "condition": "(IsSdk8)"
     },
     {
-      "source": "solutions/dotnet-9+/",
+      "source": "solutions/dotnet9+/",
       "target": "./",
       "condition": "(IsSdk9 || IsSdk10 || IsSdk11)"
     },
