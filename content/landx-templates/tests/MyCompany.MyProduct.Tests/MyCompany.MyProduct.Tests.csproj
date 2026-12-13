@@ -55,7 +55,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\MyNamespace.MyProject\MyNamespace.MyProject.csproj" />
+    <ProjectReference Include="../../src/MyCompany.MyProduct/MyCompany.MyProduct.csproj" />
   </ItemGroup>
 
 </Project>

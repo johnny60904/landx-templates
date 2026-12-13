@@ -62,6 +62,8 @@ It provides a consistent project structure, configurable target frameworks, and 
 
 - **Automated package publishing:** Publish versioned template packages through GitHub Actions and NuGet Trusted Publishing.
 
+- Use platform-neutral foward-slash (/) separators in generated relative project and solution paths.
+
 ---
 
 ## .NET Version Support
@@ -843,37 +845,43 @@ The generated source file headers are intended to identify the applicable licens
 
 ## Generated Project Structure
 
+The following examples use MyProject as the project name specified through `-n` / `--name`.
+
+<br>
+
 ### Default Structure
 
 ```txt
-MyNamespace.MyProject/
+MyProject/
 ├── src/
-│   └── MyNamespace.MyProject/
-│       ├── MyNamespace.MyProject.csproj
+│   └── MyProject/
+│       ├── MyProject.csproj
 │       ├── MyClass.cs
 │       └── Program.cs              # Console only
 ├── tests/                          # Excluded by --preset simple
-│   └── MyNamespace.MyProject.Tests/
-│       ├── MyNamespace.MyProject.Tests.csproj
+│   └── MyProject.Tests/
+│       ├── MyProject.Tests.csproj
 │       └── UnitTest1.cs
 ├── .editorconfig
 ├── .gitattributes
 ├── .gitignore
 ├── global.json                     # Generated using required --sdk-version
 ├── LICENSE                         # Default MIT
-├── MyNamespace.MyProject.sln[x]    # .sln for .NET SDK 8; .slnx for .NET SDK 9 and later
+├── MyProject.sln[x]    # .sln for .NET SDK 8; .slnx for .NET SDK 9 and later
 └── README.md
 ```
+
+<br>
 
 ### Optional Structure
 
 ```txt
-MyNamespace.MyProject/
+MyProject/
 ├── .github/                              # --github-actions
 │   └── workflows/
 │       └── workflow.yaml
 ├── benchmarks/                           # --benchmarks
-│   └── MyNamespace.MyProject.Benchmarks/
+│   └── MyProject.Benchmarks/
 ├── docs/                                 # --docs
 │   └── architecture-decision-records.md
 ├── Directory.Build.props                 # --build-config
@@ -886,6 +894,8 @@ MyNamespace.MyProject/
 When `--build-config` is enabled, the shared configuration files are relocated to the generated project root. The exact generated structure depends on the selected options and parameter precedence.
 
 The solution file is also configured to include the appropriate project folders for the selected project structure.
+
+The project name shown above represents the value supplied through `-n` / `--name`. The template uses `MyCompany.MyProduct` as its internal source name, which is replaced during template generation.
 
 ---
 

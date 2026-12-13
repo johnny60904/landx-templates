@@ -140,6 +140,8 @@ Download the .NET SDK:
 
 - Automatically normalize supported SDK version, target framework, and license inputs.
 
+- Use platform-neutral foward-slash (/) separators in generated relative project and solution paths.
+
 ---
 
 ## Common Options

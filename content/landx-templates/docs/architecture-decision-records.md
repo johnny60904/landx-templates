@@ -1,6 +1,6 @@
 # Architecture Decision Records
 
-This document records significant architectural and design decisions for MyNamespace.MyProject.
+This document records significant architectural and design decisions for MyCompany.MyProduct.
 
 Architecture Decision Records (ADRs) explain the context behind a decision, the alternatives considered, the chosen approach, and its consequences.
 

@@ -4,18 +4,18 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72D-47B6-A68D-7590B98EB39B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyNamespace.MyProject", "src\MyNamespace.MyProject\MyNamespace.MyProject.csproj", "{11D4CD90-F4BF-4383-BFFF-3CA2901ED205}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyCompany.MyProduct", "src/MyCompany.MyProduct/MyCompany.MyProduct.csproj", "{11D4CD90-F4BF-4383-BFFF-3CA2901ED205}"
 EndProject
 #if (Preset != 'simple')
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyNamespace.MyProject.Tests", "tests\MyNamespace.MyProject.Tests\MyNamespace.MyProject.Tests.csproj", "{080E95A5-7A46-4E4C-992F-13DCD0F51C5C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyCompany.MyProduct.Tests", "tests/MyCompany.MyProduct.Tests/MyCompany.MyProduct.Tests.csproj", "{080E95A5-7A46-4E4C-992F-13DCD0F51C5C}"
 EndProject
 #endif
 #if (Preset == 'full' || Benchmarks)
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "benchmarks", "benchmarks", "{66320409-64EC-F7C5-3DEF-65E7510DAAD1}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyNamespace.MyProject.Benchmarks", "benchmarks\MyNamespace.MyProject.Benchmarks\MyNamespace.MyProject.Benchmarks.csproj", "{A3852942-941B-436A-89DB-CE7C6BA9DCFB}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyCompany.MyProduct.Benchmarks", "benchmarks/MyCompany.MyProduct.Benchmarks/MyCompany.MyProduct.Benchmarks.csproj", "{A3852942-941B-436A-89DB-CE7C6BA9DCFB}"
 EndProject
 #endif
 Global

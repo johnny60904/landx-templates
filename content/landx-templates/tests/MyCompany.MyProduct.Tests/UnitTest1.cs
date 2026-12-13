@@ -3,7 +3,7 @@
 // Copyright (C) __CopyrightYear__ __CopyrightOwner__
 //#if (NormalizedLicense == 'GPL-2.0-only')
 // 
-// This file is part of MyNamespace.MyProject
+// This file is part of MyCompany.MyProduct
 // 
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of version 2 of the GNU General Public License
@@ -19,7 +19,7 @@
 // <https://www.gnu.org/licenses/gpl-2.0.html>.
 //#elseif (NormalizedLicense == 'GPL-3.0-only')
 // 
-// This file is part of MyNamespace.MyProject
+// This file is part of MyCompany.MyProduct
 // 
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of version 3 of the GNU General Public License
@@ -35,7 +35,7 @@
 // <https://www.gnu.org/licenses/gpl-3.0.html>.
 //#elseif (NormalizedLicense == 'LGPL-2.1-only')
 // 
-// This file is part of MyNamespace.MyProject
+// This file is part of MyCompany.MyProduct
 // 
 // This library is free software; you can redistribute it and/or
 // modify it under the terms of version 2.1 of the GNU Lesser
@@ -51,7 +51,7 @@
 // <https://www.gnu.org/licenses/lgpl-2.1.html>.
 //#elseif (NormalizedLicense == 'AGPL-3.0-only')
 // 
-// This file is part of MyNamespace.MyProject
+// This file is part of MyCompany.MyProduct
 // 
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of version 3 of the GNU Affero General Public
@@ -67,9 +67,17 @@
 // <https://www.gnu.org/licenses/agpl-3.0.html>.
 //#endif
 
-namespace MyNamespace.MyProject;
+using MyCompany.MyProduct;
 
-public static class MyClass
+namespace MyCompany.MyProduct.Tests;
+
+public class UnitTest1
 {
-    public static string GetMessage() => "Hello from MyProject!";
+    [Fact]
+    public void GetMessage_ShouldReturnExpectedMessage()
+    {
+        Assert.Equal(
+            "Hello from MyProject!",
+            MyClass.GetMessage());
+    }
 }
