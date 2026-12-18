@@ -52,7 +52,7 @@ It provides a consistent project structure, configurable target frameworks, and 
 
 - **Centralized artifacts output**: Uses the .NET SDK artifacts output layout through `UseArtifactsOutput` when `--build-config` or `--preset full` is enabled.
 
-- **Configurable licensing:** Select from 10 supported open-source licenses.
+- **Configurable licensing:** Select from 10 supported open-source licenses, with aliases for common license identifier formats.
 
 - **License-aware source headers:** Automatically generates SPDX identifiers, copyright notices, and license-specific headers in generated C# source files.
 
@@ -720,6 +720,27 @@ LanDX.Templates currently supports generating projects with the following 10 ope
 
 <br>
 
+### Accepted License Identifiers
+
+The `--license` parameter accepts the canonical SPDX license identifiers listed above, as well as alternative input aliases.
+
+The following aliases are normalized to their corresponding canonical SPDX identifiers:
+
+| Canonical Identifier | Accepted Aliases                                           |
+| -------------------- | ---------------------------------------------------------- |
+| `Apache-2.0`         | `Apache2.0`, `Apache2`, `Apache_2.0`, `Apache_2`           |
+| `MPL-2.0`            | `MPL2.0`, `MPL2`, `MPL_2.0`, `MPL_2`                       |
+| `BSD-2-Clause`       | `BSD2Clause`, `BSD_2_Clause`                               |
+| `BSD-3-Clause`       | `BSD3Clause`, `BSD_3_Clause`                               |
+| `GPL-2.0-only`       | `GPL2.0only`, `GPL2only`, `GPL_2_only`, `GPL_2.0_only`     |
+| `GPL-3.0-only`       | `GPL3.0only`, `GPL3only`, `GPL_3_only`, `GPL_3.0_only`     |
+| `AGPL-3.0-only`      | `AGPL3.0only`, `AGPL3only`, `AGPL_3_only`, `AGPL_3.0_only` |
+| `LGPL-2.1-only`      | `LGPL2.1only`, `LGPL_2.1_only`                             |
+
+<br>
+
+All accepted aliases are normalized to their corresponding canonical SPDX identifiers before being applied to generated files.
+
 ### Usage
 
 Specify a license identifier when generating a project:
@@ -739,6 +760,14 @@ Additional examples:
 `dotnet new landx-templates -n MyProject --sdk-version 10.0.100 --license AGPL-3.0-only`
 
 `dotnet new landx-templates -n MyProject --sdk-version 10.0.100 --license MPL-2.0`
+
+`dotnet new landx-templates -n MyProject --sdk-version 10.0.100 --license mpl2.0`
+
+`dotnet new landx-templates -n MyProject --sdk-version 10.0.100 --license apache2`
+
+`dotnet new landx-templates -n MyProject --sdk-version 10.0.100 --license lgpl2.1only`
+
+`dotnet new landx-templates -n MyProject --sdk-version 10.0.100 --license gpl_2_only`
 
 <br>
 

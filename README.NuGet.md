@@ -132,7 +132,7 @@ Download the .NET SDK:
 
 - Centralized artifacts output: Enables the .NET SDK artifacts output layout through `UseArtifactsOutput` when `--build-config` or `--preset full` is selected.
 
-- Support 10 open-source licenses.
+- Support 10 open-source licenses with alternative input aliases for common SPDX identifier formats.
 
 - Generate license-specific SPDX identifiers, copyright notices, and license headers in C# source files.
 
@@ -158,7 +158,7 @@ Download the .NET SDK:
 | `--docs`             | Includes architecture documentation.                                                |
 | `--github-actions`   | Includes GitHub Actions workflows.                                                  |
 | `--build-config`     | Includes shared build configuration files.                                          |
-| `--license`          | Selects the project license. (default: MIT)                                         |
+| `--license`          | Selects one of 10 supported licenses (default: MIT). Accepts canonical SPDX identifiers and supported aliases. |
 | `--copyright-year`   | Sets the copyright year in the generated license file(s) and source headers.        |
 | `--copyright-owner`  | Sets the copyright owner in the generated license file(s) and source headers.       |
 | `--github-owner`     |  Sets the GitHub owner used in generated README links and badges.                   |

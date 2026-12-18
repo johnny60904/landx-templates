@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+## [5.1.0] - 2026-12-18
+
+### Added
+
+- Added alternative input aliases for the `--license` parameter, allowing users to specify supported license using common identifier formats.
+
+- Added license identifier normalization for alternative formats, converting accepted inputs into their corresponding canonical SPDX identifiers.
+
 ## [5.0.0] - 2026-12-18
 
 ### Removed

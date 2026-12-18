@@ -87,8 +87,8 @@
           "source": "SdkVersion",
           "steps": [
               {
-                  "regex": "^([0-9]+)(?:\\.[0-9]+){2}$",
-                  "replacement": "$0"
+                "regex": "^([0-9]+)(?:\\.[0-9]+){2}$",
+                "replacement": "$0"
               },
               {
                 "regex": "^(latest|sts|11|11\\.0)$",
@@ -401,43 +401,147 @@
       "choices": [
         {
           "choice": "MIT",
-          "description": "MIT License"
+          "description": "MIT License (Recommended)"
         },
         {
           "choice": "ISC",
-          "description": "ISC License"
+          "description": "ISC License (Recommended)"
         },
         {
           "choice": "Apache-2.0",
-          "description": "Apache-2.0 License"
+          "description": "Apache-2.0 License (Recommended)"
+        },
+        {
+          "choice": "Apache2.0",
+          "description": "Apache-2.0 License alias"
+        },
+        {
+          "choice": "Apache2",
+          "description": "Apache-2.0 License alias"
+        },
+        {
+          "choice": "Apache_2.0",
+          "description": "Apache-2.0 License alias"
+        },
+        {
+          "choice": "Apache_2",
+          "description": "Apache-2.0 License alias"
         },
         {
           "choice": "MPL-2.0",
-          "description": "MPL-2.0 License"
+          "description": "MPL-2.0 License (Recommended)"
+        },
+        {
+          "choice": "MPL2.0",
+          "description": "MPL-2.0 License alias"
+        },
+        {
+          "choice": "MPL2",
+          "description": "MPL-2.0 License alias"
+        },
+        {
+          "choice": "MPL_2.0",
+          "description": "MPL-2.0 License alias"
+        },
+        {
+          "choice": "MPL_2",
+          "description": "MPL-2.0 License alias"
         },
         {
           "choice": "BSD-2-Clause",
-          "description": "BSD-2-Clause License"
+          "description": "BSD-2-Clause License (Recommended)"
+        },
+        {
+          "choice": "BSD2Clause",
+          "description": "BSD-2-Clause License alias"
+        },
+        {
+          "choice": "BSD_2_Clause",
+          "description": "BSD-2-Clause License alias"
         },
         {
           "choice": "BSD-3-Clause",
-          "description": "BSD-3-Clause License"
+          "description": "BSD-3-Clause License (Recommended)"
+        },
+        {
+          "choice": "BSD3Clause",
+          "description": "BSD-3-Clause License alias"
+        },
+        {
+          "choice": "BSD_3_Clause",
+          "description": "BSD-3-Clause License alias"
         },
         {
           "choice": "GPL-2.0-only",
-          "description": "GPL-2.0-only License"
+          "description": "GPL-2.0-only License (Recommended)"
+        },
+        {
+          "choice": "GPL2.0only",
+          "description": "GPL-2.0-only License alias"
+        },
+        {
+          "choice": "GPL2only",
+          "description": "GPL-2.0-only License alias"
+        },
+        {
+          "choice": "GPL_2_only",
+          "description": "GPL-2.0-only License alias"
+        },
+        {
+          "choice": "GPL_2.0_only",
+          "description": "GPL-2.0-only License alias"
         },
         {
           "choice": "GPL-3.0-only",
-          "description": "GPL-3.0-only License"
+          "description": "GPL-3.0-only License (Recommended)"
+        },
+        {
+          "choice": "GPL3.0only",
+          "description": "GPL-3.0-only License alias"
+        },
+        {
+          "choice": "GPL3only",
+          "description": "GPL-3.0-only License alias"
+        },
+        {
+          "choice": "GPL_3_only",
+          "description": "GPL-3.0-only License alias"
+        },
+        {
+          "choice": "GPL_3.0_only",
+          "description": "GPL-3.0-only License alias"
         },
         {
           "choice": "AGPL-3.0-only",
-          "description": "AGPL-3.0-only License"
+          "description": "AGPL-3.0-only License (Recommended)"
+        },
+        {
+          "choice": "AGPL3.0only",
+          "description": "AGPL-3.0-only License alias"
+        },
+        {
+          "choice": "AGPL3only",
+          "description": "AGPL-3.0-only License alias"
+        },
+        {
+          "choice": "AGPL_3_only",
+          "description": "AGPL-3.0-only License alias"
+        },
+        {
+          "choice": "AGPL_3.0_only",
+          "description": "AGPL-3.0-only License alias"
         },
         {
           "choice": "LGPL-2.1-only",
-          "description": "LGPL-2.1-only License"
+          "description": "LGPL-2.1-only License (Recommended)"
+        },
+        {
+          "choice": "LGPL2.1only",
+          "description": "LGPL-2.1-only License alias"
+        },
+        {
+          "choice": "LGPL_2.1_only",
+          "description": "LGPL-2.1-only License alias"
         }
       ]
     },
@@ -452,15 +556,15 @@
             "replacement": "MIT"
           },
           {
-            "regex": "^(?i:Apache)\\-2\\.0$",
+            "regex": "(?i)^Apache[_-]?2(?:\\.0)?$",
             "replacement": "Apache-2.0"
           },
           {
-            "regex": "^(?i:BSD)\\-2\\-(?:Clause)$",
+            "regex": "(?i)^BSD[_-]?2[_-]?Clause$",
             "replacement": "BSD-2-Clause"
           },
           {
-            "regex": "^(?i:BSD)\\-3\\-(?:Clause)$",
+            "regex": "(?i)^BSD[_-]?3[_-]?Clause$",
             "replacement": "BSD-3-Clause"
           },
           {
@@ -468,30 +572,30 @@
             "replacement": "ISC"
           },
           {
-            "regex": "^(?i:GPL)\\-2\\.0\\-(?:only)$",
+            "regex": "(?i)^GPL[_-]?2(?:\\.0)?[_-]?only$",
             "replacement": "GPL-2.0-only"
           },
           {
-            "regex": "^(?i:GPL)\\-3\\.0\\-(?:only)$",
+            "regex": "(?i)^GPL[_-]?3(?:\\.0)?[_-]?only$",
             "replacement": "GPL-3.0-only"
           },
           {
-            "regex": "^(?i:AGPL)\\-3\\.0\\-(?:only)$",
+            "regex": "(?i)^AGPL[_-]?3(?:\\.0)?[_-]?only$",
             "replacement": "AGPL-3.0-only"
           },
           {
-            "regex": "^(?i:LGPL)\\-2\\.1\\-(?:only)$",
+            "regex": "(?i)^LGPL[_-]?2\\.1[_-]?only$",
             "replacement": "LGPL-2.1-only"
           },
           {
-            "regex": "^(?i:MPL)\\-2\\.0$",
+            "regex": "(?i)^MPL[_-]?2(?:\\.0)?$",
             "replacement": "MPL-2.0"
           }
         ]
       },
       "replaces": "~~license~~"
     },
-    "GitHubBadgeLicense": {
+    "NormalizedBadgeLicense": {
       "type": "derived",
       "valueSource": "NormalizedLicense",
       "valueTransform": "DoubleDashes",
