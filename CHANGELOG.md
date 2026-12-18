@@ -6,7 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
-### [4.0.2] - 2026-12-13
+## [5.0.0] - 2026-12-18
+
+### Removed
+
+- Removed nonessential custom short aliases from template parameters, retaining only `-sdkv`, `-cn`, and `-tfm`.
+
+## [4.0.2] - 2026-12-13
 
 ### Changed
 

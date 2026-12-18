@@ -284,7 +284,7 @@ References:
 
 ### Project Type
 
-Use `--project-type` / `-pt` (short name) to select the project type.
+Use `--project-type` to select the project type.
 
 <br>
 
@@ -324,6 +324,8 @@ If `--project-type` is omitted, the template uses its configured default. The cu
 
 ### CLI Name
 
+Use `--cli-name` / `-cn` (short name) to specify the generated Console Application's assembly and executable name.
+
 The `--cli-name` parameter is required when `--project-type console` is selected.
 
 It specifies the generated Console Application's assembly name and executable name.
@@ -362,7 +364,7 @@ Example:
 
 ### Test Runner
 
-Use `--test-runner` / `-test` (short name) to select the test runner configuration for the generated test project.
+Use `--test-runner` to select the test runner configuration for the generated test project.
 
 <br>
 
@@ -434,7 +436,7 @@ The selected test runner does not change the target framework of the generated t
 
 ### Presets
 
-Use `--preset` / `-ps` (short name) to select a predefined project configuration.
+Use `--preset` to select a predefined project configuration.
 
 <br>
 
@@ -508,16 +510,6 @@ The following switches enable additional files or directories.
 | `--github-actions` | Includes the **.github**/ directory and workflow configuration.                                                |
 | `--benchmarks`     | Includes the **benchmarks**/ directory and benchmark project.                                                  |
 | `--build-config`   | Includes shared **MSBuild** and **NuGet** configuration files, relocates them to the generated project root, and enables centralized artifacts output. |
-
-<br>
-<br>
-
-| Option             | Short Name |
-| ------------------ | ---------- |
-| `--docs`           | `-dc`      |
-| `--github-actions` | `-ga`      |
-| `--benchmarks`     | `-bm`      |
-| `--build-config`   | `-bc`      |
 
 <br>
 
@@ -679,9 +671,9 @@ The normalized target framework is applied consistently to the generated project
 
 ### GitHub Metadata
 
-Use `--github-owner` / `-owner` (short name) to configure the GitHub user or organization used by the generated README badge URL.
+Use `--github-owner` to configure the GitHub user or organization used by the generated README badge URL.
 
-Use `--github-repo` / `-repo` (short name) to configure the repository name used by the badge and repository hyperlink.
+Use `--github-repo` to configure the repository name used by the badge and repository hyperlink.
 
 <br>
 
@@ -701,7 +693,7 @@ Ensure that the supplied owner and repository values correspond to the intended 
 
 ### License
 
-Use `--license` / `-lcn` (short name) to select the license for the generated project.
+Use `--license` to select the license for the generated project.
 
 <br>
 
@@ -774,10 +766,10 @@ The generated **README** also updates its `## License section` and `license badg
 
 Use the following parameters to customize copyright information in the generated license file(s):
 
-| Option              | Short Name | Description              |
-| ------------------- | ---------- | ------------------------ |
-| `--copyright-year`  | `-cyear`   | Sets the copyright year  |
-| `--copyright-owner` | `-cowner`  | Sets the copyright owner |
+| Option              | Description              |
+| ------------------- | ------------------------ |
+| `--copyright-year`  | Sets the copyright year  |
+| `--copyright-owner` | Sets the copyright owner |
 
 <br>
 

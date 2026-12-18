@@ -1,65 +1,65 @@
 {
     "$schema": "https://json.schemastore.org/dotnetcli.host",
     "symbolInfo": {
-        "ProjectType": {
-            "longName": "project-type",
-            "shortName": "pt"
+        "SdkVersion": {
+            "longName": "sdk-version",
+            "shortName": "sdkv"
         },
         "CliName": {
             "longName": "cli-name",
             "shortName": "cn"
         },
-        "Benchmarks": {
-            "longName": "benchmarks",
-            "shortName": "bm"
+        "ProjectType": {
+            "longName": "project-type",
+            "shortName": ""
         },
-        "Docs": {
-            "longName": "docs",
-            "shortName": "dc"
+        "Preset": {
+            "longName": "preset",
+            "shortName": ""
         },
-        "GitHubActions": {
-            "longName": "github-actions",
-            "shortName": "ga"
-        },
-        "SdkVersion": {
-            "longName": "sdk-version",
-            "shortName": "sdkv"
+        "TestRunner": {
+            "longName": "test-runner",
+            "shortName": ""
         },
         "TargetFramework": {
             "longName": "target-framework",
             "shortName": "tfm"
         },
-        "BuildConfig": {
-            "longName": "build-config",
-            "shortName": "bc"
-        },
-        "Preset": {
-            "longName": "preset",
-            "shortName": "ps"
-        },
-        "TestRunner": {
-            "longName": "test-runner",
-            "shortName": "test"
-        },
-        "GitHubOwner": {
-            "longName": "github-owner",
-            "shortName": "owner"
-        },
         "License": {
             "longName": "license",
-            "shortName": "lcn"
+            "shortName": ""
+        },
+        "Benchmarks": {
+            "longName": "benchmarks",
+            "shortName": ""
+        },
+        "Docs": {
+            "longName": "docs",
+            "shortName": ""
+        },
+        "GitHubActions": {
+            "longName": "github-actions",
+            "shortName": ""
+        },
+        "BuildConfig": {
+            "longName": "build-config",
+            "shortName": ""
         },
         "CopyrightYear": {
             "longName": "copyright-year",
-            "shortName": "cyear"
+            "shortName": ""
         },
         "CopyrightOwner": {
             "longName": "copyright-owner",
-            "shortName": "cowner"
+            "shortName": ""
         },
         "GitHubRepo": {
             "longName": "github-repo",
-            "shortName": "repo"
+            "shortName": ""
+        },
+        "GitHubOwner": {
+            "longName": "github-owner",
+            "shortName": ""
         }
     }
 }
